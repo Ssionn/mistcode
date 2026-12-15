@@ -156,6 +156,15 @@ local GENERAL_ACTIONS = {
 		end,
 	},
 	{
+		label = "Blade variable origins",
+		desc = "Show where variables in the current Blade template come from",
+		icon = "$",
+		keywords = "blade laravel variables origin where from controller view data props include",
+		run = function()
+			require("mistcode.blade_vars").inspect()
+		end,
+	},
+	{
 		label = "Toggle markdown view",
 		desc = "Render the current Markdown buffer as a viewer",
 		icon = "󰍹",

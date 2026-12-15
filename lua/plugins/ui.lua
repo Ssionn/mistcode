@@ -167,6 +167,7 @@ return {
 				{ "<leader>c", group = "Code / Colorscheme" },
 				{ "<leader>f", group = "Find" },
 				{ "<leader>g", group = "Git" },
+				{ "<leader>h", group = "Help / Docs" },
 				{ "<leader>l", group = "Lazy / Lazygit" },
 				{ "<leader>m", group = "Markdown" },
 				{ "<leader>o", group = "OpenCode" },
