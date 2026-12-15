@@ -1,0 +1,7 @@
+require("config.options")
+require("config.keymaps")
+require("mistcode.nvim_server").setup()
+require("mistcode.branches").setup()
+require("mistcode.projects").setup()
+require("mistcode.themes").setup()
+require("config.lazy")

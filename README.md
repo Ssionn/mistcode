@@ -1,0 +1,65 @@
+# Mistcode
+
+A focused Neovim configuration with a calm, big-screen UI built around the Mistcode colorscheme.
+
+## Features
+
+- **Mistcode colorscheme** with dark and light palettes, plus selectable themes: Mistcode (default), Tokyo Night, Catppuccin, Nord, Gruvbox and Rosé Pine (`:Theme` or `<leader>ct`).
+- **Dashboard** with a switchable workspace card (`p`), git status, recent files and quick actions.
+- **Command palette** (`<leader>a` / `<leader>o`) combining OpenCode actions with files, search, git, projects, branches, editor and theme commands.
+- **OpenCode integration** as a custom side page: live transcript, markdown with syntax-highlighted code blocks, collapsible reasoning, expandable tool output, inline permission prompts, multiline composer, diff review and auto-jump to referenced files.
+- **Branch selector** (`<leader>gB`) inspired by PhpStorm's branch widget: recent/local/remote branches, upstream tracking, worktree badges, create/delete/fetch, and dirty-tree stash-and-switch.
+- **Project selector** (`p` on the dashboard or `:Projects`) to change the active workspace.
+- **Snacks** pickers, explorer, terminal, input and notifier; **noice**, **flash**, **grug-far**, **blink.cmp**, **treesitter**, **conform**, **gitsigns**, **lualine**, **bufferline**, **which-key**.
+- **LSP** for Lua, PHP, TypeScript, C/C++ and Rust; inlay hints (`<leader>ch`), usages (`<leader>cu`), code actions, rename and diagnostics.
+
+## Requirements
+
+- Neovim 0.11+ (uses `vim.lsp.config`, `vim.fs.root`, etc.)
+- `git` (plugins install automatically through lazy.nvim)
+- Optional: `ripgrep`, `fd`, `lazygit`, `opencode` CLI
+- For PHP: Intelephense (licence key optional, see below)
+- For TypeScript: `tsgo-native` wrapper at `~/.local/bin/tsgo-native` (or adjust `lua/config/lsp.lua` for your TypeScript install)
+
+## Installation
+
+Back up any existing config first, then:
+
+```sh
+git clone https://github.com/Ssionn/mistcode.git ~/.config/nvim
+nvim
+```
+
+On first launch lazy.nvim bootstraps itself and installs the plugins from `lazy-lock.json`.
+
+### Local secrets
+
+Optional personal keys are loaded from `~/.config/nvim/secrets.lua`, which is gitignored:
+
+```lua
+return {
+  intelephense_licence_key = "YOUR_KEY",
+}
+```
+
+## Keymaps
+
+| Key | Action |
+| --- | --- |
+| `<leader>a` / `<leader>o` | Command palette |
+| `<leader>O` | Toggle OpenCode side panel |
+| `<leader>gB` | Branch selector |
+| `<leader>ct` | Theme picker |
+| `<leader>cb` | Toggle dark / light |
+| `<leader>ff` / `<leader>fg` | Find files / live grep |
+| `<leader>fr` | Recent files |
+| `<leader>bb` | Buffers |
+| `<leader>e` | Explorer |
+| `<leader>tt` | Terminal |
+| `<leader>gS` / `<leader>gl` | Git status / git log |
+| `<leader>lg` | Lazygit |
+| `<leader>lz` | Lazy |
+| `<leader>zz` | Zen mode |
+| `<leader>w` | Close buffer |
+
+Dashboard keys: `f` files, `g` grep, `e` explorer, `r` recent, `n` new file, `a` command palette, `b` branch selector, `t` terminal, `l` Lazy, `p` project selector, `1–5` recent files, `Q` quit. OpenCode page keys: `i`/`a` compose, `Enter` activate link/permission, `t` toggle details, `x` interrupt, `m` model, `A` agent, `n` new chat, `s` sessions, `d` session changes, `?` shortcuts, `q` hide.

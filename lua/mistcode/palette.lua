@@ -1,0 +1,251 @@
+-- Mistcode palette.
+--
+-- App chrome uses the Mist palette, adapted from T3 Code's standard dark/light
+-- theme roles (T3_CODE_DARK_THEME_COLORS / T3_CODE_LIGHT_THEME_COLORS in
+-- pingdotgg/t3code, packages/shared/src/themePalettes.ts). Syntax is Pierre
+-- Dark / t3-light (the diff/code themes T3 Code renders), and the terminal ANSI
+-- palette is adapted from T3 Code's terminal palette.
+
+local M = {}
+
+M.roles = {
+	dark = {
+		canvas = "#0a0a0a",
+		chrome = "#0a0a0a",
+		toolbar = "#0a0a0a",
+		toolbarForeground = "#f5f5f5",
+		toolbarBorder = "#191919",
+		toolbarControl = "#111111",
+		toolbarControlForeground = "#f5f5f5",
+		toolbarControlHover = "#141414",
+		surface = "#111111",
+		surfaceRaised = "#111111",
+		surfaceOverlay = "#111111",
+		text = "#f5f5f5",
+		textMuted = "#818181",
+		border = "#191919",
+		input = "#1e1e1e",
+		focus = "#346bf1",
+		accent = "#346bf1",
+		accentForeground = "#ffffff",
+		secondary = "#111111",
+		secondaryForeground = "#f5f5f5",
+		muted = "#111111",
+		mutedForeground = "#818181",
+		placeholder = "#818181",
+		secondaryLabel = "#818181",
+		iconMuted = "#818181",
+		error = "#fb414a",
+		errorForeground = "#ff6467",
+		errorSurface = "#301214",
+		warning = "#fe9a00",
+		warningForeground = "#ffb900",
+		warningSurface = "#312108",
+		update = "#346bf1",
+		updateForeground = "#51a2ff",
+		updateSurface = "#121b34",
+		accentSurface = "#141414",
+		accentSurfaceForeground = "#f5f5f5",
+		messageSurface = "#141414",
+		messageForeground = "#f5f5f5",
+		messageAction = "#346bf1",
+		messageActionForeground = "#ffffff",
+		messageActionHover = "#3061d9",
+		codeBackground = "#111111",
+		codeForeground = "#f5f5f5",
+		searchMatchBackground = "#8c6c1f",
+		searchMatchForeground = "#f5f5f5",
+		searchMatchActiveBackground = "#eea52b",
+		searchMatchActiveForeground = "#21180a",
+		sidebar = "#000000",
+		sidebarForeground = "#f1f3f7",
+		sidebarMutedForeground = "#a3a3a3",
+		sidebarControlSurface = "#0a0a0a",
+		sidebarRowHover = "#131313",
+		sidebarRowActive = "#1a1b1b",
+		sidebarRowSelected = "#111111",
+		sidebarBorder = "#141414",
+		terminalBackground = "#0a0a0a",
+		terminalForeground = "#f5f5f5",
+		terminalCursor = "#b4cbff",
+		terminalSelection = "#343a47",
+		terminalScrollbar = "#222222",
+		terminalScrollbarHover = "#363636",
+	},
+	light = {
+		canvas = "#fcfcfc",
+		chrome = "#fcfcfc",
+		toolbar = "#fcfcfc",
+		toolbarForeground = "#27272a",
+		toolbarBorder = "#e4e4e7",
+		toolbarControl = "#ffffff",
+		toolbarControlForeground = "#27272a",
+		toolbarControlHover = "#f4f4f5",
+		surface = "#ffffff",
+		surfaceRaised = "#fcfcfc",
+		surfaceOverlay = "#ffffff",
+		text = "#27272a",
+		textMuted = "#71717b",
+		border = "#e4e4e7",
+		input = "#d4d4d8",
+		focus = "#1b4ed8",
+		accent = "#1b4ed8",
+		accentForeground = "#ffffff",
+		secondary = "#fafafa",
+		secondaryForeground = "#27272a",
+		muted = "#fafafa",
+		mutedForeground = "#71717b",
+		placeholder = "#71717b",
+		secondaryLabel = "#71717b",
+		iconMuted = "#71717b",
+		error = "#fb2c36",
+		errorForeground = "#c10007",
+		errorSurface = "#fcebec",
+		warning = "#fe9a00",
+		warningForeground = "#bb4d00",
+		warningSurface = "#fcf4e8",
+		update = "#1b4ed8",
+		updateForeground = "#1b4ed8",
+		updateSurface = "#e0e6f7",
+		accentSurface = "#f4f4f5",
+		accentSurfaceForeground = "#18181b",
+		messageSurface = "#f4f4f5",
+		messageForeground = "#27272a",
+		messageAction = "#1b4ed8",
+		messageActionForeground = "#ffffff",
+		messageActionHover = "#3160db",
+		codeBackground = "#ffffff",
+		codeForeground = "#27272a",
+		searchMatchBackground = "#ffde8b",
+		searchMatchForeground = "#21180a",
+		searchMatchActiveBackground = "#eea52b",
+		searchMatchActiveForeground = "#21180a",
+		sidebar = "#fafafa",
+		sidebarForeground = "#27272a",
+		sidebarMutedForeground = "#71717b",
+		sidebarControlSurface = "#f4f4f5",
+		sidebarRowHover = "#fcfcfc",
+		sidebarRowActive = "#ffffff",
+		sidebarRowSelected = "#ffffff",
+		sidebarBorder = "#e4e4e7",
+		terminalBackground = "#fcfcfc",
+		terminalForeground = "#27272a",
+		terminalCursor = "#26384e",
+		terminalSelection = "#d0d6dd",
+		terminalScrollbar = "#d6d6d6",
+		terminalScrollbarHover = "#bdbdbd",
+	},
+}
+
+-- Pierre Dark, and T3's readable t3-light variant of Pierre Light (each color
+-- darkened until it stays readable on light code surfaces).
+M.syntax = {
+	dark = {
+		comment = "#737373",
+		string = "#5ecc71",
+		number = "#68cdf2",
+		constant = "#ffd452",
+		keyword = "#ff678d",
+		variable = "#ffa359",
+		parameter = "#a3a3a3",
+		["function"] = "#9d6afb",
+		type = "#d568ea",
+		namespace = "#ffab16",
+		operator = "#08c0ef",
+		punctuation = "#636363",
+		regexp = "#64d1db",
+		escape = "#61d5c0",
+		tag = "#ff855e",
+		attribute = "#60d199",
+		decorator = "#69b1ff",
+		magic = "#ff855e",
+		invalid = "#fafafa",
+	},
+	light = {
+		comment = "#5c5c5c",
+		string = "#106a2b",
+		number = "#0b5267",
+		constant = "#735b02",
+		keyword = "#b12251",
+		variable = "#8f4e17",
+		parameter = "#4b4b4b",
+		["function"] = "#693acf",
+		type = "#912ba7",
+		namespace = "#7e540e",
+		operator = "#006781",
+		punctuation = "#4b4b4b",
+		regexp = "#0d6971",
+		escape = "#0b685b",
+		tag = "#a43d23",
+		attribute = "#0e6944",
+		decorator = "#0d4c7d",
+		magic = "#a43d23",
+		invalid = "#0a0a0a",
+	},
+}
+
+-- Terminal ANSI palette adapted from T3 Code.
+M.ansi = {
+	dark = {
+		"#141415",
+		"#ff2e3f",
+		"#0dbe4e",
+		"#ffca00",
+		"#009fff",
+		"#c635e4",
+		"#08c0ef",
+		"#c6c6c8",
+		"#141415",
+		"#ff2e3f",
+		"#0dbe4e",
+		"#ffca00",
+		"#009fff",
+		"#c635e4",
+		"#08c0ef",
+		"#c6c6c8",
+	},
+	light = {
+		"#1F1F21",
+		"#ff2e3f",
+		"#0dbe4e",
+		"#ffca00",
+		"#009fff",
+		"#c635e4",
+		"#08c0ef",
+		"#c6c6c8",
+		"#1F1F21",
+		"#ff2e3f",
+		"#0dbe4e",
+		"#ffca00",
+		"#009fff",
+		"#c635e4",
+		"#08c0ef",
+		"#c6c6c8",
+	},
+}
+
+function M.get()
+	local appearance = vim.o.background == "light" and "light" or "dark"
+	return {
+		appearance = appearance,
+		r = M.roles[appearance],
+		s = M.syntax[appearance],
+		ansi = M.ansi[appearance],
+	}
+end
+
+local function parse_hex(hex)
+	return tonumber(hex:sub(2, 3), 16), tonumber(hex:sub(4, 5), 16), tonumber(hex:sub(6, 7), 16)
+end
+
+--- Blend `fg` over `bg` at `alpha` (0..1) and return a #rrggbb color.
+function M.mix(fg, bg, alpha)
+	local fr, fg_, fb = parse_hex(fg)
+	local br, bg_, bb = parse_hex(bg)
+	local function channel(f, b)
+		return math.floor(f * alpha + b * (1 - alpha) + 0.5)
+	end
+	return string.format("#%02x%02x%02x", channel(fr, br), channel(fg_, bg_), channel(fb, bb))
+end
+
+return M
