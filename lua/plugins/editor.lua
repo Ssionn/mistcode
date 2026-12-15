@@ -75,6 +75,7 @@ return {
 				scss = { "prettier" },
 				html = { "prettier" },
 				markdown = { "prettier" },
+				blade = { "blade-formatter" },
 			},
 		},
 	},

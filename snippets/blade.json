@@ -1,0 +1,302 @@
+{
+  "if": {
+    "prefix": "@if",
+    "body": ["@if (${1:condition})", "\t$0", "@endif"],
+    "description": "Blade @if block"
+  },
+  "ifelse": {
+    "prefix": "@ifelse",
+    "body": ["@if (${1:condition})", "\t${2:content}", "@else", "\t$0", "@endif"],
+    "description": "Blade @if / @else block"
+  },
+  "unless": {
+    "prefix": "@unless",
+    "body": ["@unless (${1:condition})", "\t$0", "@endunless"],
+    "description": "Blade @unless block"
+  },
+  "isset": {
+    "prefix": "@isset",
+    "body": ["@isset(${1:variable})", "\t$0", "@endisset"],
+    "description": "Blade @isset block"
+  },
+  "empty": {
+    "prefix": "@empty",
+    "body": ["@empty(${1:variable})", "\t$0", "@endempty"],
+    "description": "Blade @empty block"
+  },
+  "auth": {
+    "prefix": "@auth",
+    "body": ["@auth", "\t$0", "@endauth"],
+    "description": "Blade @auth block"
+  },
+  "guest": {
+    "prefix": "@guest",
+    "body": ["@guest", "\t$0", "@endguest"],
+    "description": "Blade @guest block"
+  },
+  "env": {
+    "prefix": "@env",
+    "body": ["@env('${1:local}')", "\t$0", "@endenv"],
+    "description": "Blade @env block"
+  },
+  "production": {
+    "prefix": "@production",
+    "body": ["@production", "\t$0", "@endproduction"],
+    "description": "Blade @production block"
+  },
+  "switch": {
+    "prefix": "@switch",
+    "body": ["@switch(${1:value})", "\t@case(${2:case})", "\t\t$0", "\t\t@break", "", "\t@default", "\t\t", "@endswitch"],
+    "description": "Blade @switch block"
+  },
+  "for": {
+    "prefix": "@for",
+    "body": ["@for ($i = 0; $i < ${1:count}; $i++)", "\t$0", "@endfor"],
+    "description": "Blade @for loop"
+  },
+  "foreach": {
+    "prefix": "@foreach",
+    "body": ["@foreach (${1:$items} as ${2:$item})", "\t$0", "@endforeach"],
+    "description": "Blade @foreach loop"
+  },
+  "forelse": {
+    "prefix": "@forelse",
+    "body": ["@forelse (${1:$items} as ${2:$item})", "\t$0", "@empty", "\t", "@endforelse"],
+    "description": "Blade @forelse / @empty loop"
+  },
+  "while": {
+    "prefix": "@while",
+    "body": ["@while (${1:condition})", "\t$0", "@endwhile"],
+    "description": "Blade @while loop"
+  },
+  "include": {
+    "prefix": "@include",
+    "body": ["@include('${1:view.name}')"],
+    "description": "Blade @include view"
+  },
+  "includeIf": {
+    "prefix": "@includeIf",
+    "body": ["@includeIf('${1:view.name}')"],
+    "description": "Blade @includeIf view"
+  },
+  "includeWhen": {
+    "prefix": "@includeWhen",
+    "body": ["@includeWhen(${1:condition}, '${2:view.name}')"],
+    "description": "Blade @includeWhen view"
+  },
+  "includeUnless": {
+    "prefix": "@includeUnless",
+    "body": ["@includeUnless(${1:condition}, '${2:view.name}')"],
+    "description": "Blade @includeUnless view"
+  },
+  "includeFirst": {
+    "prefix": "@includeFirst",
+    "body": ["@includeFirst(['${1:custom.view}', '${2:fallback.view}'])"],
+    "description": "Blade @includeFirst view"
+  },
+  "each": {
+    "prefix": "@each",
+    "body": ["@each('${1:view.name}', ${2:$items}, '${3:item}')"],
+    "description": "Blade @each loop partial"
+  },
+  "extends": {
+    "prefix": "@extends",
+    "body": ["@extends('${1:layouts.app}')"],
+    "description": "Blade @extends layout"
+  },
+  "section": {
+    "prefix": "@section",
+    "body": ["@section('${1:name}')", "\t$0", "@endsection"],
+    "description": "Blade @section block"
+  },
+  "sectionyield": {
+    "prefix": "@sectionyield",
+    "body": ["@section('${1:name}')", "\t$0", "@show"],
+    "description": "Blade @section ... @show block"
+  },
+  "yield": {
+    "prefix": "@yield",
+    "body": ["@yield('${1:name}')"],
+    "description": "Blade @yield content"
+  },
+  "push": {
+    "prefix": "@push",
+    "body": ["@push('${1:scripts}')", "\t$0", "@endpush"],
+    "description": "Blade @push stack"
+  },
+  "prepend": {
+    "prefix": "@prepend",
+    "body": ["@prepend('${1:scripts}')", "\t$0", "@endprepend"],
+    "description": "Blade @prepend stack"
+  },
+  "stack": {
+    "prefix": "@stack",
+    "body": ["@stack('${1:scripts}')"],
+    "description": "Blade @stack output"
+  },
+  "once": {
+    "prefix": "@once",
+    "body": ["@once", "\t$0", "@endonce"],
+    "description": "Blade @once block"
+  },
+  "component": {
+    "prefix": "@component",
+    "body": ["@component('${1:components.alert}')", "\t@slot('${2:title}')", "\t\t$0", "\t@endslot", "@endcomponent"],
+    "description": "Blade class component"
+  },
+  "componentfirst": {
+    "prefix": "@componentFirst",
+    "body": ["@componentFirst(['${1:custom.component}', '${2:fallback.component}'])", "\t$0", "@endcomponent"],
+    "description": "Blade @componentFirst"
+  },
+  "props": {
+    "prefix": "@props",
+    "body": ["@props([", "\t'${1:name}' => '${2:default}',", "])"],
+    "description": "Blade component @props"
+  },
+  "aware": {
+    "prefix": "@aware",
+    "body": ["@aware(['${1:name}' => '${2:default}'])"],
+    "description": "Blade component @aware"
+  },
+  "slot": {
+    "prefix": "$slot",
+    "body": ["{{ \\$slot }}"],
+    "description": "Blade component $slot"
+  },
+  "attributes": {
+    "prefix": "$attributes",
+    "body": ["{{ \\$attributes }}"],
+    "description": "Blade component $attributes"
+  },
+  "csrf": {
+    "prefix": "@csrf",
+    "body": ["@csrf"],
+    "description": "Blade CSRF field"
+  },
+  "method": {
+    "prefix": "@method",
+    "body": ["@method('${1:PUT}')"],
+    "description": "Blade HTTP method spoofing field"
+  },
+  "error": {
+    "prefix": "@error",
+    "body": ["@error('${1:field}')", "\t${2:{{ \\$message }}}", "@enderror"],
+    "description": "Blade validation error block"
+  },
+  "session": {
+    "prefix": "@session",
+    "body": ["@session('${1:status}')", "\t{{ \\$value }}", "@endsession"],
+    "description": "Blade session value block"
+  },
+  "class": {
+    "prefix": "@class",
+    "body": ["@class([", "\t'${1:class}' => ${2:condition},", "])"],
+    "description": "Blade conditional classes"
+  },
+  "style": {
+    "prefix": "@style",
+    "body": ["@style([", "\t'${1:property: value}' => ${2:condition},", "])"],
+    "description": "Blade conditional styles"
+  },
+  "checked": {
+    "prefix": "@checked",
+    "body": ["@checked(${1:condition})"],
+    "description": "Blade @checked attribute"
+  },
+  "selected": {
+    "prefix": "@selected",
+    "body": ["@selected(${1:condition})"],
+    "description": "Blade @selected attribute"
+  },
+  "disabled": {
+    "prefix": "@disabled",
+    "body": ["@disabled(${1:condition})"],
+    "description": "Blade @disabled attribute"
+  },
+  "readonly": {
+    "prefix": "@readonly",
+    "body": ["@readonly(${1:condition})"],
+    "description": "Blade @readonly attribute"
+  },
+  "required": {
+    "prefix": "@required",
+    "body": ["@required(${1:condition})"],
+    "description": "Blade @required attribute"
+  },
+  "php": {
+    "prefix": "@php",
+    "body": ["@php", "\t$0", "@endphp"],
+    "description": "Blade @php block"
+  },
+  "use": {
+    "prefix": "@use",
+    "body": ["@use('${1:Namespace\\\\Class}')"],
+    "description": "Blade @use import"
+  },
+  "json": {
+    "prefix": "@json",
+    "body": ["@json(${1:$variable})"],
+    "description": "Blade @json output"
+  },
+  "js": {
+    "prefix": "@js",
+    "body": ["@js(${1:$variable})"],
+    "description": "Blade @js JavaScript expression"
+  },
+  "verbatim": {
+    "prefix": "@verbatim",
+    "body": ["@verbatim", "\t$0", "@endverbatim"],
+    "description": "Blade @verbatim block"
+  },
+  "comment": {
+    "prefix": "blade-comment",
+    "body": ["{{-- ${1:comment} --}}"],
+    "description": "Blade comment"
+  },
+  "can": {
+    "prefix": "@can",
+    "body": ["@can('${1:ability}', ${2:$model})", "\t$0", "@endcan"],
+    "description": "Blade @can authorization block"
+  },
+  "cannot": {
+    "prefix": "@cannot",
+    "body": ["@cannot('${1:ability}', ${2:$model})", "\t$0", "@endcannot"],
+    "description": "Blade @cannot authorization block"
+  },
+  "lang": {
+    "prefix": "@lang",
+    "body": ["@lang('${1:key}')"],
+    "description": "Blade @lang translation"
+  },
+  "choice": {
+    "prefix": "@choice",
+    "body": ["@choice('${1:key}', ${2:$count})"],
+    "description": "Blade @choice translation pluralization"
+  },
+  "vite": {
+    "prefix": "@vite",
+    "body": ["@vite(['${1:resources/css/app.css}', '${2:resources/js/app.js}'])"],
+    "description": "Blade @vite assets"
+  },
+  "inertia": {
+    "prefix": "@inertia",
+    "body": ["@inertia"],
+    "description": "Blade Inertia root element"
+  },
+  "inertiaHead": {
+    "prefix": "@inertiaHead",
+    "body": ["@inertiaHead"],
+    "description": "Blade Inertia head"
+  },
+  "echo": {
+    "prefix": "{{",
+    "body": ["{{ ${1:$value} }}"],
+    "description": "Blade escaped echo"
+  },
+  "raw": {
+    "prefix": "{!!",
+    "body": ["{!! ${1:$value} !!}"],
+    "description": "Blade unescaped echo"
+  }
+}

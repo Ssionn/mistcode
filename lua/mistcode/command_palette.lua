@@ -147,6 +147,15 @@ local GENERAL_ACTIONS = {
 		end,
 	},
 	{
+		label = "Laravel Blade docs",
+		desc = "Browse the complete Laravel Blade documentation",
+		icon = "󰈙",
+		keywords = "laravel blade docs documentation reference templates components directives snippets",
+		run = function()
+			require("mistcode.blade").docs()
+		end,
+	},
+	{
 		label = "Change theme",
 		desc = "Choose a colorscheme: Mistcode, Tokyo Night, Catppuccin, Nord, Gruvbox, Rosé Pine",
 		icon = "󰏘",

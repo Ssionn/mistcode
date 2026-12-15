@@ -78,7 +78,64 @@ function M.setup()
 		},
 	})
 
-	vim.lsp.enable({ "lua_ls", "intelephense", "ts_ls", "clangd", "rust_analyzer" })
+	-- Laravel LSP: first-party framework-aware server for PHP + Blade.
+	-- Install with: composer global require laravel/lsp
+	if vim.fn.executable("laravel-lsp") == 1 then
+		vim.lsp.config("laravel_lsp", {
+			cmd = { "laravel-lsp" },
+			filetypes = { "php", "blade" },
+			root_markers = { "artisan", "composer.json", ".git" },
+		})
+	end
+
+	-- Blade LSP: Blade components, views, directives and embedded PHP.
+	-- Install with: npm install -g blade-lsp
+	if vim.fn.executable("blade-lsp") == 1 then
+		local embedded = {
+			enableLaravelIntegration = true,
+			enableEmbeddedPhpBridge = vim.fn.executable("intelephense") == 1,
+		}
+		if embedded.enableEmbeddedPhpBridge then
+			embedded.embeddedPhpBackend = "intelephense"
+			local init = {}
+			if type(secrets.intelephense_licence_key) == "string" and secrets.intelephense_licence_key ~= "" then
+				init.licenceKey = secrets.intelephense_licence_key
+			end
+			embedded.intelephense = {
+				initializationOptions = init,
+			}
+		end
+		vim.lsp.config("blade_lsp", {
+			cmd = { "blade-lsp", "--stdio" },
+			filetypes = { "blade" },
+			root_markers = { "artisan", "composer.json", ".git" },
+			init_options = embedded,
+		})
+	end
+
+	-- HTML/CSS/JS intelligence inside Blade templates and regular HTML.
+	if vim.fn.executable("vscode-html-language-server") == 1 then
+		vim.lsp.config("html", {
+			filetypes = { "html", "blade" },
+			init_options = {
+				configurationSection = { "html", "css", "javascript" },
+				embeddedLanguages = { css = true, javascript = true },
+				provideFormatter = true,
+			},
+		})
+	end
+
+	local servers = { "lua_ls", "intelephense", "ts_ls", "clangd", "rust_analyzer" }
+	if vim.fn.executable("laravel-lsp") == 1 then
+		table.insert(servers, "laravel_lsp")
+	end
+	if vim.fn.executable("blade-lsp") == 1 then
+		table.insert(servers, "blade_lsp")
+	end
+	if vim.fn.executable("vscode-html-language-server") == 1 then
+		table.insert(servers, "html")
+	end
+	vim.lsp.enable(servers)
 
 	-- Keep Laravel Idea helper stubs out of references quickfix lists.
 	local base_references = vim.lsp.handlers["textDocument/references"]

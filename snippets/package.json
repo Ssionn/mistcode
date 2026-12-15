@@ -1,0 +1,8 @@
+{
+  "name": "mistcode-snippets",
+  "contributes": {
+    "snippets": [
+      { "language": "blade", "path": "./blade.json" }
+    ]
+  }
+}
