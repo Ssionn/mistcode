@@ -914,6 +914,51 @@ for _, entry in ipairs(palette.list()) do
 	end
 end
 
+-- Markdown viewer (render-markdown.nvim) ---------------------------------------
+
+hl("RenderMarkdownH1", { fg = accent_text, bold = true })
+hl("RenderMarkdownH2", { fg = r.text, bold = true })
+hl("RenderMarkdownH3", { fg = accent_text, bold = true })
+hl("RenderMarkdownH4", { fg = r.text, bold = true })
+hl("RenderMarkdownH5", { fg = r.textMuted, bold = true })
+hl("RenderMarkdownH6", { fg = r.textMuted, bold = true })
+hl("RenderMarkdownH1Bg", { bg = mix(r.accent, r.canvas, light and 0.12 or 0.16) })
+hl("RenderMarkdownH2Bg", { bg = mix(r.text, r.canvas, light and 0.04 or 0.06) })
+hl("RenderMarkdownH3Bg", { bg = mix(r.text, r.canvas, light and 0.03 or 0.04) })
+hl("RenderMarkdownH4Bg", { bg = r.canvas })
+hl("RenderMarkdownH5Bg", { bg = r.canvas })
+hl("RenderMarkdownH6Bg", { bg = r.canvas })
+hl("RenderMarkdownCode", { bg = r.codeBackground })
+hl("RenderMarkdownCodeBorder", { fg = mix(r.text, r.border, 0.25), bg = r.codeBackground })
+hl("RenderMarkdownCodeInfo", { fg = r.textMuted, bg = r.codeBackground })
+hl("RenderMarkdownCodeFallback", { fg = r.text, bg = r.codeBackground })
+hl("RenderMarkdownCodeInline", { fg = r.text, bg = mix(r.text, r.canvas, light and 0.08 or 0.10) })
+hl("RenderMarkdownInlineHighlight", { fg = r.text, bg = mix(r.accent, r.canvas, light and 0.10 or 0.14) })
+hl("RenderMarkdownBullet", { fg = accent_text })
+hl("RenderMarkdownDash", { fg = mix(r.text, r.border, 0.30) })
+hl("RenderMarkdownQuote", { fg = accent_text })
+for i = 1, 6 do
+	hl("RenderMarkdownQuote" .. i, { fg = accent_text })
+end
+hl("RenderMarkdownUnchecked", { fg = r.textMuted })
+hl("RenderMarkdownChecked", { fg = git_add })
+hl("RenderMarkdownTodo", { fg = r.warningForeground })
+hl("RenderMarkdownTableHead", { fg = r.text, bold = true })
+hl("RenderMarkdownTableRow", { fg = r.text })
+hl("RenderMarkdownLink", { fg = accent_text, underline = true })
+hl("RenderMarkdownLinkTitle", { fg = r.textMuted })
+hl("RenderMarkdownWikiLink", { fg = accent_text, underline = true })
+hl("RenderMarkdownSuccess", { fg = git_add, bold = true })
+hl("RenderMarkdownInfo", { fg = r.updateForeground, bold = true })
+hl("RenderMarkdownHint", { fg = accent_text, bold = true })
+hl("RenderMarkdownWarn", { fg = r.warningForeground, bold = true })
+hl("RenderMarkdownError", { fg = r.errorForeground, bold = true })
+hl("RenderMarkdownMath", { fg = s.number })
+hl("RenderMarkdownHtmlComment", { fg = s.comment })
+hl("RenderMarkdownSign", { fg = r.textMuted })
+hl("RenderMarkdownIndent", { fg = r.border })
+hl("RenderMarkdownPadding", { bg = r.canvas })
+
 -- Terminal palette ------------------------------------------------------------
 
 for i, color in ipairs(p.ansi) do

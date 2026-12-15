@@ -168,6 +168,7 @@ return {
 				{ "<leader>f", group = "Find" },
 				{ "<leader>g", group = "Git" },
 				{ "<leader>l", group = "Lazy / Lazygit" },
+				{ "<leader>m", group = "Markdown" },
 				{ "<leader>o", group = "OpenCode" },
 				{ "<leader>s", group = "Save / Replace" },
 				{ "<leader>t", group = "Terminal" },

@@ -156,6 +156,15 @@ local GENERAL_ACTIONS = {
 		end,
 	},
 	{
+		label = "Toggle markdown view",
+		desc = "Render the current Markdown buffer as a viewer",
+		icon = "󰍹",
+		keywords = "markdown view viewer preview render rendered docs readme",
+		run = function()
+			require("mistcode.markdown").toggle()
+		end,
+	},
+	{
 		label = "Change theme",
 		desc = "Choose a colorscheme: Mistcode, Tokyo Night, Catppuccin, Nord, Gruvbox, Rosé Pine",
 		icon = "󰏘",

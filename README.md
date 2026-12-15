@@ -11,6 +11,7 @@ A focused Neovim configuration with a calm, big-screen UI built around the Mistc
 - **Branch selector** (`<leader>gB`) inspired by PhpStorm's branch widget: recent/local/remote branches, upstream tracking, worktree badges, create/delete/fetch, and dirty-tree stash-and-switch.
 - **Project selector** (`p` on the dashboard or `:Projects`) to change the active workspace.
 - **Complete Laravel Blade support**: Blade tree-sitter highlighting with PHP/HTML injections, first-party **Laravel LSP** (routes, views, components, translations, config, Inertia, Eloquent), **Blade LSP** (components, views, directives + embedded PHP bridge via Intelephense), **HTML/CSS/JS LSP** inside Blade, **blade-formatter** via conform (`<leader>p`), 60+ Blade snippets, and a searchable offline **Laravel 13.x Blade documentation** browser (`:BladeDocs` / `<leader>hb`, cached locally from `laravel/docs`).
+- **Markdown viewer**: toggle the current Markdown buffer between raw source and a rendered in-buffer viewer with `<leader>mv` / `:MarkdownView` (headings, code blocks, tables, callouts, checkboxes, quotes, links, wrapping and a cleaner window layout). Uses `render-markdown.nvim` with Mistcode-themed highlights; raw mode is the default.
 - **Snacks** pickers, explorer, terminal, input and notifier; **noice**, **flash**, **grug-far**, **blink.cmp**, **treesitter**, **conform**, **gitsigns**, **lualine**, **bufferline**, **which-key**.
 - **LSP** for Lua, PHP/Blade/Laravel, TypeScript, C/C++ and Rust; inlay hints (`<leader>ch`), usages (`<leader>cu`), code actions, rename and diagnostics.
 
@@ -55,6 +56,7 @@ return {
 | `<leader>O` | Toggle OpenCode side panel |
 | `<leader>gB` | Branch selector |
 | `<leader>hb` | Laravel Blade documentation |
+| `<leader>mv` | Toggle Markdown viewer |
 | `<leader>ct` | Theme picker |
 | `<leader>cb` | Toggle dark / light |
 | `<leader>ff` / `<leader>fg` | Find files / live grep |
@@ -78,3 +80,7 @@ Dashboard keys: `f` files, `g` grep, `e` explorer, `r` recent, `n` new file, `a`
 - `<leader>p` — format the current Blade template with `blade-formatter`
 
 Blade snippets are in `snippets/blade.json` and load automatically through blink.cmp (type `@if`, `@foreach`, `@component`, `@csrf`, `@props`, etc. and accept the completion).
+
+### Markdown viewer
+
+Press `<leader>mv` (or run `:MarkdownView`, `:MarkdownView on|off`, or use the Command palette → **Toggle markdown view**) in any Markdown buffer to switch between raw Markdown and a rendered viewer. The viewer hides line numbers/signs/cursorline, wraps text, and renders headings, code blocks, tables, callouts, checkboxes, quotes and links using Mistcode theme colors. It works in the Blade docs browser too.
